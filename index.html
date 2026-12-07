@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yorboo Shop</title>
+<meta name="description" content="Productos seleccionados. Pago seguro, envío con seguimiento y 30 días para devolver.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--tx:#161616;--mute:#76767a;--line:#e8e8ea;--soft:#f5f5f6;--ok:#2f6f4f}
+@media(prefers-color-scheme:dark){:root{--bg:#121212;--tx:#f0f0f0;--mute:#9a9a9f;--line:#2a2a2c;--soft:#1b1b1d;--ok:#6fbf94}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font:400 16px/1.65 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:600;font-size:1.15rem;letter-spacing:.01em;text-decoration:none}
+nav ul{display:flex;gap:32px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;font-size:.92rem;color:var(--mute);transition:color .15s}nav a:hover{color:var(--tx)}
+.right{display:flex;align-items:center;gap:18px}
+.link{background:none;border:0;font:inherit;font-size:.92rem;cursor:pointer;color:var(--tx);padding:0}
+.burger{display:none;font-size:1.3rem}
+.btn{display:inline-block;border:1px solid var(--tx);background:var(--tx);color:var(--bg);font:inherit;font-weight:500;font-size:.94rem;padding:13px 26px;cursor:pointer;text-decoration:none;text-align:center;border-radius:2px;transition:opacity .15s}
+.btn:hover{opacity:.82}.btn.o{background:transparent;color:var(--tx);border-color:var(--line)}.btn.o:hover{border-color:var(--tx);opacity:1}
+.btn.w{width:100%}
+.hero{padding:120px 0 104px}
+.hero h1{font-weight:300;font-size:clamp(2.3rem,5.6vw,4.2rem);line-height:1.08;letter-spacing:-.03em;margin:0 0 26px;max-width:15ch}
+.hero p{color:var(--mute);font-size:1.1rem;max-width:44ch;margin:0 0 38px}
+.strip{border-block:1px solid var(--line)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-block:20px;font-size:.86rem;color:var(--mute)}
+.strip span{display:flex;align-items:center;gap:9px}.strip i{width:6px;height:6px;border-radius:50%;background:var(--ok);flex:none}
+section{padding:96px 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+h2{font-weight:300;font-size:clamp(1.7rem,3.2vw,2.4rem);letter-spacing:-.02em;margin:0;line-height:1.15}
+.tools{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.cats{display:flex;gap:22px;flex-wrap:wrap}
+.cats button{background:none;border:0;border-bottom:1px solid transparent;font:inherit;font-size:.92rem;color:var(--mute);cursor:pointer;padding:2px 0}
+.cats button[aria-pressed=true]{color:var(--tx);border-color:var(--tx)}
+.tools input{font:inherit;font-size:.92rem;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--tx);padding:6px 0;width:170px}
+.tools input:focus{outline:none;border-color:var(--tx)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:44px 28px}
+.pimg{aspect-ratio:4/5;background:var(--soft);display:grid;place-items:center;position:relative;overflow:hidden;margin-bottom:16px}
+.pimg img{width:100%;height:100%;object-fit:cover}
+.pimg em{font-style:normal;font-weight:300;font-size:1rem;color:var(--mute);padding:20px;text-align:center}
+.tag{position:absolute;top:12px;left:12px;font-size:.74rem;background:var(--bg);padding:3px 10px;border-radius:99px}
+.add{position:absolute;left:12px;right:12px;bottom:12px;opacity:0;transform:translateY(6px);transition:.2s}
+.p:hover .add,.add:focus-visible{opacity:1;transform:none}
+@media(hover:none){.add{opacity:1;transform:none}}
+.p h3{font-weight:500;font-size:.98rem;margin:0}
+.p p{margin:2px 0 8px;color:var(--mute);font-size:.88rem}
+.price{font-size:.95rem}.price s{color:var(--mute);margin-left:8px;font-size:.86rem}
+.soft{background:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.two p{color:var(--mute);margin:18px 0 0;max-width:46ch}
+.pts{display:grid;gap:30px}
+.pts h3{font-size:1rem;font-weight:500;margin:0 0 4px}.pts p{margin:0;font-size:.94rem}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";color:var(--mute);font-weight:300;font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"–"}
+summary::-webkit-details-marker{display:none}
+details p{color:var(--mute);margin:12px 0 0;max-width:60ch}
+.faq{max-width:760px}
+form{display:grid;gap:18px}
+.field{font:inherit;width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--tx);padding:10px 0;border-radius:0}
+.field:focus{outline:none;border-color:var(--tx)}
+.note{font-size:.82rem;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:64px 0 36px;font-size:.9rem;color:var(--mute)}
+footer .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
+footer h4{color:var(--tx);font-weight:500;font-size:.9rem;margin:0 0 14px}
+footer a{display:block;text-decoration:none;margin-bottom:8px}footer a:hover{color:var(--tx)}
+.legal{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.82rem}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}.ov.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--bg);z-index:50;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:22px 26px;border-bottom:1px solid var(--line)}.dh h3{margin:0;font-weight:500;font-size:1rem}
+.db{flex:1;overflow:auto;padding:6px 26px}
+.li{display:grid;grid-template-columns:60px 1fr auto;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.li .t{width:60px;height:72px;background:var(--soft);display:grid;place-items:center;color:var(--mute);font-weight:300;font-size:1.3rem;overflow:hidden}.li .t img{width:100%;height:100%;object-fit:cover}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);margin-top:8px}
+.qty button{width:30px;height:30px;border:0;background:none;color:var(--tx);cursor:pointer;font-size:1rem}.qty span{min-width:24px;text-align:center}
+.x{background:none;border:0;color:var(--mute);cursor:pointer;font-size:.8rem;text-decoration:underline;padding:0;margin-top:6px}
+.df{border-top:1px solid var(--line);padding:22px 26px;display:grid;gap:12px}
+.row{display:flex;justify-content:space-between;font-size:.92rem;color:var(--mute)}.row.tot{color:var(--tx);font-weight:500;font-size:1.05rem}
+.secure{font-size:.8rem;color:var(--mute);text-align:center}
+.empty{color:var(--mute);padding:28px 0}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,90px);background:var(--tx);color:var(--bg);padding:11px 22px;font-size:.88rem;z-index:60;transition:transform .25s;border-radius:2px}.toast.on{transform:translate(-50%,0)}
+@media(max-width:820px){
+nav ul{display:none;position:absolute;top:64px;left:0;right:0;background:var(--bg);flex-direction:column;gap:0;border-bottom:1px solid var(--line)}
+nav ul.on{display:flex}nav li a{display:block;padding:15px 24px}.burger{display:block}
+.hero{padding:76px 0 68px}section{padding:68px 0}.two{grid-template-columns:1fr;gap:44px}
+.strip .wrap{grid-template-columns:1fr 1fr}footer .cols{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#inicio">Yorboo Shop</a>
+<nav aria-label="Principal"><ul id="menu">
+<li><a href="#catalogo">Catálogo</a></li><li><a href="#nosotros">Nosotros</a></li><li><a href="#faq">Preguntas</a></li><li><a href="#contacto">Contacto</a></li>
+</ul></nav>
+<div class="right">
+<button class="link" id="openCart">Carrito (<span id="count">0</span>)</button>
+<button class="link burger" id="burger" aria-label="Menú" aria-expanded="false">☰</button>
+</div>
+</div></header>
+
+<main>
+<div class="hero" id="inicio"><div class="wrap">
+<h1>Menos, pero mejor.</h1>
+<p>Una selección corta de productos bien hechos. Pago seguro, envío con seguimiento y 30 días para devolver.</p>
+<a class="btn" href="#catalogo">Ver catálogo</a>
+</div></div>
+
+<div class="strip"><div class="wrap">
+<span><i></i>Pago cifrado</span><span><i></i>Envío con seguimiento</span><span><i></i>30 días de devolución</span><span><i></i>Atención en 24 h</span>
+</div></div>
+
+<section id="catalogo"><div class="wrap">
+<div class="head">
+<h2>Catálogo</h2>
+<div class="tools"><div class="cats" id="cats"></div><input type="search" id="q" placeholder="Buscar" aria-label="Buscar productos"></div>
+</div>
+<div class="grid" id="grid" aria-live="polite"></div>
+</div></section>
+
+<section class="soft" id="nosotros"><div class="wrap two">
+<div>
+<h2>Sobre nosotros</h2>
+<p>Somos un equipo pequeño que cree que comprar online debería ser sencillo y fiable. Elegimos cada producto, lo probamos y solo vendemos lo que recomendaríamos a nuestra familia.</p>
+<p>Si algo falla, hablas con una persona y lo resolvemos rápido.</p>
+</div>
+<div class="pts">
+<div><h3>Pago protegido</h3><p>Stripe y PayPal procesan el cobro con cifrado. Esta web nunca guarda los datos de tu tarjeta.</p></div>
+<div><h3>Envío con seguimiento</h3><p>Salimos en 24–48 horas laborables y te enviamos el número de seguimiento.</p></div>
+<div><h3>Devolución sencilla</h3><p>Tienes 30 días desde la entrega y reembolsamos el importe completo.</p></div>
+</div>
+</div></section>
+
+<section id="faq"><div class="wrap faq">
+<h2 style="margin-bottom:32px">Preguntas frecuentes</h2>
+<details><summary>¿Es seguro pagar aquí?</summary><p>Sí. El pago se completa en las páginas de Stripe o PayPal. Nosotros nunca vemos ni almacenamos tu tarjeta.</p></details>
+<details><summary>¿Cuánto tarda el envío?</summary><p>Preparamos el pedido en 24–48 horas laborables. La entrega suele tardar de 2 a 5 días.</p></details>
+<details><summary>¿Cómo devuelvo un producto?</summary><p>Escríbenos dentro de los 30 días posteriores a la entrega y te indicamos los pasos. El reembolso se hace al mismo método de pago.</p></details>
+<details><summary>¿Emitís factura?</summary><p>Sí. Pídela por correo con tu número de pedido y tus datos fiscales.</p></details>
+</div></section>
+
+<section class="soft" id="contacto"><div class="wrap two">
+<div>
+<h2>Contacto</h2>
+<p>¿Dudas sobre un producto o un pedido? Te respondemos en menos de 24 horas.</p>
+<p><a href="mailto:hola@tutienda.com">hola@tutienda.com</a><br><a href="https://wa.me/34600000000" rel="noopener">WhatsApp +34 600 000 000</a><br>Lunes a viernes, 9:00–18:00</p>
+</div>
+<form id="contactForm">
+<input class="field" id="cn" placeholder="Nombre" required maxlength="80" aria-label="Nombre">
+<input class="field" id="ce" type="email" placeholder="Correo" required maxlength="120" aria-label="Correo">
+<textarea class="field" id="cm" rows="3" placeholder="Mensaje" required maxlength="800" aria-label="Mensaje"></textarea>
+<div><button class="btn" type="submit">Enviar</button></div>
+<span class="note">Se abrirá tu app de correo con el mensaje listo.</span>
+</form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<div class="cols">
+<div><strong style="color:var(--tx);font-weight:600">Yorboo Shop</strong><p style="margin:10px 0 0;max-width:30ch">Productos seleccionados, compra segura.</p><p style="margin:14px 0 0;font-size:.82rem">Visa · Mastercard · American Express · PayPal</p></div>
+<div><h4>Tienda</h4><a href="#catalogo">Catálogo</a><a href="#faq">Preguntas</a></div>
+<div><h4>Empresa</h4><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a></div>
+<div><h4>Legal</h4><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="devoluciones.html">Devoluciones</a><a href="terminos.html">Términos</a></div>
+</div>
+<div class="legal"><span>© <span id="yr"></span> Yorboo Shop. Razón social y CIF aquí.</span><span>Pagos procesados por Stripe y PayPal</span></div>
+</div></footer>
+
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer" aria-label="Carrito" aria-hidden="true">
+<div class="dh"><h3>Carrito</h3><button class="link" id="closeCart">Cerrar</button></div>
+<div class="db" id="items"></div>
+<div class="df" id="foot">
+<div class="row"><span>Subtotal</span><span id="sub"></span></div>
+<div class="row"><span>Envío</span><span id="ship"></span></div>
+<div class="row tot"><span>Total</span><span id="total"></span></div>
+<button class="btn w" id="stripeBtn" hidden>Pagar con tarjeta</button>
+<button class="btn w" id="ppBtn">Pagar con PayPal</button>
+<button class="btn o w" id="waBtn">Pedir por WhatsApp</button>
+<div class="secure">Pago cifrado. No guardamos tus datos bancarios.</div>
+</div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ============ CONFIGURACIÓN ============ */
+const CONFIG={moneda:"€",envioGratisDesde:50,costeEnvio:4.95,whatsapp:"34600000000",paypalUsuario:"TuUsuarioPayPal",paypalMoneda:"EUR"};
+/* stripe = tu Payment Link (https://buy.stripe.com/...) · img = ruta de la foto, ej. "img/reloj.jpg" */
+const PRODUCTS=[
+{id:1,name:"Auriculares inalámbricos",cat:"Tecnología",price:59.9,old:79.9,tag:"Oferta",desc:"Cancelación de ruido, 30 h de batería",stripe:"",img:""},
+{id:2,name:"Reloj minimalista",cat:"Accesorios",price:89,desc:"Acero inoxidable, cristal de zafiro",stripe:"",img:""},
+{id:3,name:"Mochila impermeable",cat:"Accesorios",price:49.5,tag:"Novedad",desc:"25 L con espacio para portátil",stripe:"",img:""},
+{id:4,name:"Altavoz Bluetooth",cat:"Tecnología",price:39.9,desc:"Resistente al agua, 12 h de música",stripe:"",img:""},
+{id:5,name:"Lámpara de escritorio",cat:"Hogar",price:34,desc:"Luz regulable y carga inalámbrica",stripe:"",img:""},
+{id:6,name:"Set de tazas de cerámica",cat:"Hogar",price:27.9,desc:"Cuatro piezas hechas a mano",stripe:"",img:""},
+{id:7,name:"Cargador rápido 65 W",cat:"Tecnología",price:24.9,desc:"Portátil y móvil a la vez",stripe:"",img:""},
+{id:8,name:"Cartera de piel",cat:"Accesorios",price:32,desc:"Piel genuina con bloqueo RFID",stripe:"",img:""}
+];
+/* ======================================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>n.toFixed(2).replace(".",",")+" "+CONFIG.moneda;
+const safeUrl=u=>/^https:\/\//.test(u||"")?u:"";
+const thumb=p=>p.img?`<img src="${esc(p.img)}" alt="" loading="lazy">`:"";
+let cart={},cat="Todos";
+try{const s=JSON.parse(localStorage.getItem("cart")||"{}");for(const k in s){if(PRODUCTS.some(p=>p.id==k)&&s[k]>0)cart[k]=Math.min(99,s[k]|0)}}catch(e){}
+const save=()=>{try{localStorage.setItem("cart",JSON.stringify(cart))}catch(e){}};
+
+function renderCats(){
+  const c=["Todos",...new Set(PRODUCTS.map(p=>p.cat))];
+  $("#cats").innerHTML=c.map(x=>`<button aria-pressed="${x===cat}" data-c="${esc(x)}">${esc(x)}</button>`).join("");
+}
+function renderGrid(){
+  const q=$("#q").value.trim().toLowerCase();
+  const l=PRODUCTS.filter(p=>(cat==="Todos"||p.cat===cat)&&(p.name+p.desc).toLowerCase().includes(q));
+  $("#grid").innerHTML=l.length?l.map(p=>`<article class="p"><div class="pimg">${p.img?thumb(p):`<em>${esc(p.name)}</em>`}${p.tag?`<span class="tag">${esc(p.tag)}</span>`:""}<button class="btn add" data-add="${p.id}">Añadir al carrito</button></div><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="price">${fmt(p.price)}${p.old?`<s>${fmt(p.old)}</s>`:""}</div></article>`).join(""):`<p class="empty">No hay productos que coincidan.</p>`;
+}
+function totals(){
+  let sub=0,n=0;for(const id in cart){const p=PRODUCTS.find(x=>x.id==id);sub+=p.price*cart[id];n+=cart[id]}
+  const ship=n===0?0:(sub>=CONFIG.envioGratisDesde?0:CONFIG.costeEnvio);
+  return{sub,n,ship,total:sub+ship};
+}
+function renderCart(){
+  const t=totals(),ids=Object.keys(cart);
+  $("#count").textContent=t.n;
+  $("#items").innerHTML=ids.length?ids.map(id=>{const p=PRODUCTS.find(x=>x.id==id);return `<div class="li"><div class="t">${p.img?thumb(p):esc(p.name[0])}</div><div><div>${esc(p.name)}</div><div class="qty"><button data-m="${id}" aria-label="Quitar uno">−</button><span>${cart[id]}</span><button data-p="${id}" aria-label="Añadir uno">+</button></div></div><div style="text-align:right">${fmt(p.price*cart[id])}<br><button class="x" data-r="${id}">Quitar</button></div></div>`}).join(""):`<p class="empty">Tu carrito está vacío.</p>`;
+  $("#sub").textContent=fmt(t.sub);
+  $("#ship").textContent=t.ship===0?"Gratis":fmt(t.ship);
+  $("#total").textContent=fmt(t.total);
+  $("#foot").style.display=t.n?"grid":"none";
+  const one=ids.length===1?PRODUCTS.find(x=>x.id==ids[0]):null;
+  $("#stripeBtn").hidden=!(one&&safeUrl(one.stripe));
+  save();
+}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),1800)}
+function openCart(o){$("#drawer").classList.toggle("on",o);$("#ov").classList.toggle("on",o);$("#drawer").setAttribute("aria-hidden",!o)}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.c){cat=d.c;renderCats();renderGrid()}
+  if(d.add){cart[d.add]=Math.min(99,(cart[d.add]||0)+1);renderCart();toast("Añadido al carrito")}
+  if(d.p){cart[d.p]=Math.min(99,cart[d.p]+1);renderCart()}
+  if(d.m){cart[d.m]--;if(cart[d.m]<1)delete cart[d.m];renderCart()}
+  if(d.r){delete cart[d.r];renderCart()}
+});
+$("#q").addEventListener("input",renderGrid);
+$("#openCart").onclick=()=>openCart(true);$("#closeCart").onclick=$("#ov").onclick=()=>openCart(false);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")openCart(false)});
+$("#burger").onclick=()=>{const o=$("#menu").classList.toggle("on");$("#burger").setAttribute("aria-expanded",o)};
+$("#menu").addEventListener("click",()=>$("#menu").classList.remove("on"));
+
+function orderText(){
+  const t=totals();let s="Hola, quiero hacer este pedido:\n";
+  for(const id in cart){const p=PRODUCTS.find(x=>x.id==id);s+=`- ${cart[id]} x ${p.name} (${fmt(p.price*cart[id])})\n`}
+  return s+`Envío: ${t.ship===0?"gratis":fmt(t.ship)}\nTotal: ${fmt(t.total)}`;
+}
+$("#waBtn").onclick=()=>{if(totals().n)window.open("https://wa.me/"+encodeURIComponent(CONFIG.whatsapp)+"?text="+encodeURIComponent(orderText()),"_blank","noopener")};
+$("#ppBtn").onclick=()=>{const t=totals();if(t.n)window.open(`https://www.paypal.com/paypalme/${encodeURIComponent(CONFIG.paypalUsuario)}/${t.total.toFixed(2)}${CONFIG.paypalMoneda}`,"_blank","noopener")};
+$("#stripeBtn").onclick=()=>{const p=PRODUCTS.find(x=>x.id==Object.keys(cart)[0]);const u=safeUrl(p&&p.stripe);if(u)window.open(u,"_blank","noopener")};
+$("#contactForm").addEventListener("submit",e=>{e.preventDefault();
+  const b=`Nombre: ${$("#cn").value}\nCorreo: ${$("#ce").value}\n\n${$("#cm").value}`;
+  location.href="mailto:hola@tutienda.com?subject="+encodeURIComponent("Consulta desde la web")+"&body="+encodeURIComponent(b)});
+$("#yr").textContent=new Date().getFullYear();
+renderCats();renderGrid();renderCart();
+</script>
+</body>
+</html>
